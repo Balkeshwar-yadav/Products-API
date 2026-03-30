@@ -8,9 +8,12 @@ function ProductItem({ product }) {
   const [price, setPrice] = useState(product.price);
   const [category, setCategory] = useState(product.category);
 
+   const api = "https://product-api-backend-2.onrender.com/api/products"
+
   const updateProduct = async () => {
+    
     await axios.put(
-      `http://localhost:5005/api/products/${product._id}`,
+      `${api}/${product._id}`,
       { name, price, category }
     );
 
@@ -19,7 +22,7 @@ function ProductItem({ product }) {
 
   const deleteProduct = async () => {
     await axios.delete(
-      `http://localhost:5005/api/products/${product._id}`
+      `${api}/${product._id}`
     );
 
     window.location.reload();

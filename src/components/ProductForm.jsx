@@ -10,7 +10,8 @@ function ProductForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    await axios.post("http://localhost:5005/api/products", {
+     const api = "https://product-api-backend-2.onrender.com/api/products"
+    await axios.post(api, {
       name,
       price,
       category,

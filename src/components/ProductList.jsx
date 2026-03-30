@@ -10,8 +10,9 @@ function ProductList() {
     fetchProducts();
   }, []);
 
+  const api = "https://product-api-backend-2.onrender.com/api/products"
   const fetchProducts = async () => {
-    const res = await axios.get("http://localhost:5005/api/products");
+    const res = await axios.get(api);
     setProducts(res.data);
   };
 
